@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>InternTrack – Internship Portal</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="app">
+      <nav class="navbar">
+        <div class="nav-brand">InternTrack</div>
+        <div class="nav-links">
+          <a href="#" class="nav-link active" data-page="home">Home</a>
+          <a href="#" class="nav-link" data-page="apply">Apply</a>
+          <a href="#" class="nav-link" data-page="status">Track Status</a>
+          <a href="#" class="nav-link" data-page="listings">Listings</a>
+        </div>
+        <div class="nav-user" id="navUser"></div>
+      </nav>
+
+      <div class="page active" id="page-home">
+        <div class="hero">
+          <div class="hero-badge">Web Technologies Mini Project</div>
+          <h1 class="hero-title">
+            Find Your Perfect <span class="accent">Internship</span>
+          </h1>
+          <p class="hero-sub">
+            Apply to top companies, track your applications in real time, and
+            land your dream role.
+          </p>
+          <div class="hero-btns">
+            <button class="btn btn-primary" onclick="goTo('listings')">
+              Browse Internships
+            </button>
+            <button class="btn btn-outline" onclick="goTo('status')">
+              Track My Application
+            </button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat">
+              <span class="stat-num">120+</span
+              ><span class="stat-label">Openings</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">48</span
+              ><span class="stat-label">Companies</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">2400+</span
+              ><span class="stat-label">Students Placed</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h2 class="section-title">How It Works</h2>
+          <div class="steps">
+            <div class="step">
+              <div class="step-num">01</div>
+              <h3>Browse Listings</h3>
+              <p>
+                Explore internships across tech, design, finance, and more
+                domains.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-num">02</div>
+              <h3>Submit Application</h3>
+              <p>
+                Fill out a structured form with your details, resume link and
+                cover letter.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-num">03</div>
+              <h3>Track Status</h3>
+              <p>
+                Use your Application ID to monitor real-time status updates.
+              </p>
+            </div>
+            <div class="step">
+              <div class="step-num">04</div>
+              <h3>Get Selected</h3>
+              <p>
+                Receive offer details directly through the portal once selected.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="page" id="page-listings">
+        <div class="page-header">
+          <h2>Internship Listings</h2>
+          <p>Explore current openings and apply directly.</p>
+        </div>
+        <div class="filter-bar">
+          <input
+            type="text"
+            id="searchBox"
+            class="filter-input"
+            placeholder="Search by role or company..."
+            oninput="filterListings()"
+          />
+          <select
+            id="domainFilter"
+            class="filter-select"
+            onchange="filterListings()"
+          >
+            <option value="">All Domains</option>
+            <option value="Tech">Tech</option>
+            <option value="Design">Design</option>
+            <option value="Finance">Finance</option>
+            <option value="Marketing">Marketing</option>
+          </select>
+        </div>
+        <div class="listings-grid" id="listingsGrid"></div>
+      </div>
+
+      <div class="page" id="page-apply">
+        <div class="page-header">
+          <h2>Apply for Internship</h2>
+          <p>Complete the form below to submit your application.</p>
+        </div>
+        <div class="form-card">
+          <div
+            class="selected-role-banner"
+            id="selectedRoleBanner"
+            style="display: none"
+          ></div>
+
+          <div class="form-section-label">Personal Information</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Full Name</label>
+              <input type="text" id="fName" placeholder="Arnav Chaudhary" />
+            </div>
+            <div class="form-group">
+              <label>Email Address</label>
+              <input type="email" id="fEmail" placeholder="you@example.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Phone Number</label>
+              <input type="tel" id="fPhone" placeholder="+91 98765 43210" />
+            </div>
+            <div class="form-group">
+              <label>College / University</label>
+              <input
+                type="text"
+                id="fCollege"
+                placeholder="Your college name"
+              />
+            </div>
+          </div>
+
+          <div class="form-section-label">Academic Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Enrollment Number</label>
+              <input type="text" id="fEnroll" placeholder="05514803123" />
+            </div>
+            <div class="form-group">
+              <label>Branch / Department</label>
+              <input type="text" id="fBranch" placeholder="Computer Science" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Year of Study</label>
+              <select id="fYear">
+                <option value="">Select Year</option>
+                <option>1st Year</option>
+                <option>2nd Year</option>
+                <option>3rd Year</option>
+                <option>4th Year</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>CGPA</label>
+              <input
+                type="number"
+                id="fCgpa"
+                placeholder="8.5"
+                min="0"
+                max="10"
+                step="0.1"
+              />
+            </div>
+          </div>
+
+          <div class="form-section-label">Application Details</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label>Applying For</label>
+              <select id="fRole">
+                <option value="">Select Role</option>
+                <option>Software Development Intern</option>
+                <option>UI/UX Design Intern</option>
+                <option>Data Science Intern</option>
+                <option>Marketing Intern</option>
+                <option>Finance Intern</option>
+                <option>Product Management Intern</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Resume Link (Google Drive / GitHub)</label>
+              <input
+                type="url"
+                id="fResume"
+                placeholder="https://drive.google.com/..."
+              />
+            </div>
+          </div>
+          <div class="form-group full">
+            <label>Cover Letter</label>
+            <textarea
+              id="fCover"
+              rows="5"
+              placeholder="Tell us why you're a great fit for this role..."
+            ></textarea>
+          </div>
+          <div class="form-group full">
+            <label>Skills (comma separated)</label>
+            <input
+              type="text"
+              id="fSkills"
+              placeholder="HTML, CSS, JavaScript, React..."
+            />
+          </div>
+
+          <button class="btn btn-primary" onclick="submitApplication()">
+            Submit Application
+          </button>
+        </div>
+      </div>
+
+      <div class="page" id="page-status">
+        <div class="page-header">
+          <h2>Track Your Application</h2>
+          <p>Enter your Application ID to see the latest status.</p>
+        </div>
+        <div class="search-card">
+          <input
+            type="text"
+            id="trackId"
+            placeholder="Enter Application ID (e.g. APP-1001)"
+          />
+          <button class="btn btn-primary" onclick="trackApplication()">
+            Track
+          </button>
+        </div>
+
+        <div id="statusResult" style="display: none" class="status-result-card">
+          <div class="app-meta">
+            <div>
+              <div class="meta-label">Applicant</div>
+              <div class="meta-value" id="srName"></div>
+            </div>
+            <div>
+              <div class="meta-label">Role</div>
+              <div class="meta-value" id="srRole"></div>
+            </div>
+            <div>
+              <div class="meta-label">Application ID</div>
+              <div class="meta-value" id="srId"></div>
+            </div>
+            <div>
+              <div class="meta-label">Applied On</div>
+              <div class="meta-value" id="srDate"></div>
+            </div>
+          </div>
+
+          <div class="tracker">
+            <div class="tracker-step" id="ts1">
+              <div class="ts-dot"></div>
+              <div class="ts-label">Application Received</div>
+            </div>
+            <div class="tracker-line" id="tl1"></div>
+            <div class="tracker-step" id="ts2">
+              <div class="ts-dot"></div>
+              <div class="ts-label">Under Review</div>
+            </div>
+            <div class="tracker-line" id="tl2"></div>
+            <div class="tracker-step" id="ts3">
+              <div class="ts-dot"></div>
+              <div class="ts-label">Shortlisted</div>
+            </div>
+            <div class="tracker-line" id="tl3"></div>
+            <div class="tracker-step" id="ts4">
+              <div class="ts-dot"></div>
+              <div class="ts-label">Interview Scheduled</div>
+            </div>
+            <div class="tracker-line" id="tl4"></div>
+            <div class="tracker-step" id="ts5">
+              <div class="ts-dot"></div>
+              <div class="ts-label">Offer Extended</div>
+            </div>
+          </div>
+
+          <div class="status-note" id="srNote"></div>
+        </div>
+
+        <div class="section" style="margin-top: 3rem">
+          <h3 style="font-family: Syne; margin-bottom: 1rem">
+            All My Applications
+          </h3>
+          <div id="allApplicationsList" class="app-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-overlay" id="successModal" style="display: none">
+      <div class="modal">
+        <div class="modal-icon">✓</div>
+        <h2>Application Submitted!</h2>
+        <p>Your Application ID is:</p>
+        <div class="app-id-display" id="modalAppId"></div>
+        <p class="modal-note">Save this ID to track your application status.</p>
+        <button class="btn btn-primary" onclick="closeModal()">Done</button>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
